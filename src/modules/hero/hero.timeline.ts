@@ -9,12 +9,11 @@ export const HERO_TIMELINE = {
   subtitle: 0.5,
   search: 0.6,
   trustPoints: 0.7,
-  demoPrompt: 0.8,
 
-  sleeve: 0.3,
-  vinylSlideOut: 0.9,
-  sideCards: 1.5,
-  feedStart: 1.9,
+  record: 0.5,
+  statement: 0.9,
+  sideCards: 1.1,
+  feedStart: 1.8,
 
-  marquee: 1.0,
+  marquee: 1.2,
 } as const

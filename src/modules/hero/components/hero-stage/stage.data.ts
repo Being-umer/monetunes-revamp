@@ -33,5 +33,17 @@ export const FEED = {
   intervalMs: 2600,
 }
 
+/** Example statement: unclaimed royalties per country. Sums to the card's €3,310 total. */
+export const STATEMENT_BARS = [
+  { code: 'FR', amount: 820 },
+  { code: 'UK', amount: 640 },
+  { code: 'DE', amount: 510 },
+  { code: 'JP', amount: 430 },
+  { code: 'BR', amount: 300 },
+  { code: 'IL', amount: 240 },
+  { code: 'AT', amount: 210 },
+  { code: 'US', amount: 160 },
+]
+
 export const STAGE_ARIA_LABEL =
-  'A Monetunes vinyl record sliding out of its sleeve, next to a live feed of example royalty matches'
+  'A spinning Monetunes record between an example royalty statement and a live scan of example royalty matches'

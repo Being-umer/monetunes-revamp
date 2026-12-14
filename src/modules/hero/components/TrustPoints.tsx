@@ -9,7 +9,7 @@ export function TrustPoints() {
   return (
     <motion.ul
       {...fadeUp(HERO_TIMELINE.trustPoints)}
-      className="mt-5 flex flex-wrap gap-x-5 gap-y-2"
+      className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2"
     >
       {TRUST_POINTS.map((point) => (
         <li key={point} className="flex items-center gap-2 text-sm font-medium text-white/75">

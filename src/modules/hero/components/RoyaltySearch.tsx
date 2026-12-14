@@ -27,7 +27,7 @@ export function RoyaltySearch() {
   }
 
   return (
-    <motion.div {...fadeUp(HERO_TIMELINE.search)} className="mt-9 w-full max-w-xl">
+    <motion.div {...fadeUp(HERO_TIMELINE.search)} className="mx-auto mt-10 w-full max-w-xl text-left">
       <motion.form role="search" onSubmit={handleSubmit} animate={shakeControls} className={FORM_STYLES}>
         <label className="relative flex flex-1 items-center">
           <SearchIcon className="pointer-events-none absolute left-5 size-[18px] text-neutral-400" />

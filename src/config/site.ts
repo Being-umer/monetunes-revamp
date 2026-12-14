@@ -31,3 +31,27 @@ export const CALCULATOR_LINK: NavLinkItem = {
   label: 'Free Royalty Calculator',
   href: LINKS.royaltyCalculator,
 }
+
+export const FOOTER_TAGLINE = 'The modern alternative to publishing deals.'
+
+export const FOOTER_COLUMNS: { title: string; links: NavLinkItem[] }[] = [
+  {
+    title: 'Product',
+    links: [
+      { label: 'Pricing', href: `${SITE_URL}/pricing` },
+      { label: 'How it works', href: `${SITE_URL}/how-it-works` },
+      CALCULATOR_LINK,
+      { label: 'Blog', href: `${SITE_URL}/blog` },
+    ],
+  },
+  { title: 'Use cases', links: USE_CASES },
+  {
+    title: 'Company',
+    links: [
+      { label: 'Partners', href: `${SITE_URL}/partners` },
+      { label: 'Book a demo', href: LINKS.bookDemo },
+      { label: 'Sign in', href: LINKS.signIn },
+      { label: 'Sign up', href: LINKS.signUp },
+    ],
+  },
+]

@@ -1,6 +1,5 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
 import { CountUp, LiveDot } from '@/components/ui'
-import { fadeUp } from '@/lib/motion'
 import { HERO_TIMELINE } from '../../hero.timeline'
 import { useRoyaltyFeed } from '../../hooks/useRoyaltyFeed'
 import { FeedToast } from './FeedToast'
@@ -15,7 +14,7 @@ export function LiveFeed({ className }: { className?: string }) {
   })
 
   return (
-    <motion.div {...fadeUp(HERO_TIMELINE.sideCards)} className={className}>
+    <div className={className}>
       <div className="mb-2.5 flex items-center justify-between px-1 text-white">
         <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em]">
           <LiveDot color="white" />
@@ -39,6 +38,6 @@ export function LiveFeed({ className }: { className?: string }) {
       </ul>
 
       <p className="px-1 text-[10px] text-white/60">Example matches, for illustration</p>
-    </motion.div>
+    </div>
   )
 }

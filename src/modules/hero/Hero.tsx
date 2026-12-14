@@ -1,35 +1,34 @@
 import { Container } from '@/components/ui'
-import { DemoPrompt } from './components/DemoPrompt'
 import { HeroBackdrop } from './components/HeroBackdrop'
 import { HeroBadge } from './components/HeroBadge'
 import { HeroHeading } from './components/HeroHeading'
 import { HeroSubtitle } from './components/HeroSubtitle'
+import { HeroStage } from './components/hero-stage'
 import { RoyaltySearch } from './components/RoyaltySearch'
 import { SocietyMarquee } from './components/SocietyMarquee'
 import { TrustPoints } from './components/TrustPoints'
-import { VinylStage } from './components/vinyl-stage'
+import { useHeroParallax } from './hooks/useHeroParallax'
 
 export function Hero() {
+  const ref = useHeroParallax<HTMLElement>()
+
   return (
-    <section className="relative isolate">
+    <section ref={ref} className="relative isolate overflow-hidden">
       <HeroBackdrop />
 
-      {/* Fills the first screen; the logo strip sits on the bottom edge. */}
-      <Container className="flex min-h-[100dvh] flex-col">
-        {/* minmax(0, …) lets columns shrink below their content's natural width on small screens. */}
-        <div className="grid flex-1 grid-cols-1 items-center gap-14 pb-16 pt-28 md:pt-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10 lg:pt-28 xl:gap-16">
-          <div>
-            <HeroBadge />
-            <HeroHeading />
-            <HeroSubtitle />
-            <RoyaltySearch />
-            <TrustPoints />
-            <DemoPrompt />
-          </div>
-
-          <VinylStage className="mx-auto w-full max-w-[560px] lg:max-w-none" />
+      <Container className="flex flex-col items-center pt-32 text-center md:pt-40">
+        <div data-parallax="copy" className="flex w-full flex-col items-center">
+          <HeroBadge />
+          <HeroHeading />
+          <HeroSubtitle />
+          <RoyaltySearch />
+          <TrustPoints />
         </div>
 
+        <HeroStage className="mt-14 w-full md:mt-16" />
+      </Container>
+
+      <Container className="relative z-10">
         <SocietyMarquee />
       </Container>
     </section>
