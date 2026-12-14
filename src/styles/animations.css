@@ -1,0 +1,53 @@
+/*
+ * The endless loops (record spin, orbit, marquee) are Tailwind animations;
+ * see `animation` in tailwind.config.ts. Framer Motion runs the one-off
+ * entrances. This file holds the vinyl's textures.
+ */
+
+/* Fine grooves plus darker gaps between tracks, on a black disc. */
+.vinyl-grooves {
+  background:
+    radial-gradient(
+      circle closest-side,
+      transparent 0 52%,
+      rgb(0 0 0 / 0.7) 52% 52.8%,
+      transparent 52.8% 66%,
+      rgb(0 0 0 / 0.7) 66% 66.8%,
+      transparent 66.8% 81%,
+      rgb(0 0 0 / 0.7) 81% 81.8%,
+      transparent 81.8%
+    ),
+    repeating-radial-gradient(
+      circle closest-side,
+      rgb(255 255 255 / 0.05) 0 1px,
+      transparent 1px 3px
+    ),
+    radial-gradient(circle closest-side, #1a1a1a 0%, #0e0e0e 55%, #060606 100%);
+}
+
+/*
+ * Light reflecting off the record: the classic "bow tie". This layer does not
+ * spin; real reflections stay still while the record turns under them.
+ */
+.vinyl-sheen {
+  background: conic-gradient(
+    from 20deg,
+    transparent 0deg,
+    rgb(255 255 255 / 0.11) 30deg,
+    transparent 65deg 180deg,
+    rgb(255 255 255 / 0.08) 210deg,
+    transparent 245deg
+  );
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 35%, #000 36%);
+  mask-image: radial-gradient(circle closest-side, transparent 35%, #000 36%);
+}
+
+/* The paper label: brand red, lit from the top left. */
+.vinyl-label {
+  background: radial-gradient(
+    circle at 32% 28%,
+    hsl(351 90% 60%) 0%,
+    hsl(var(--accent-brand)) 45%,
+    hsl(351 78% 30%) 100%
+  );
+}

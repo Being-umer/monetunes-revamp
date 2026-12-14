@@ -1,0 +1,24 @@
+/*
+ * Design tokens, taken from the production Monetunes theme.
+ * Colours are bare HSL triplets so Tailwind can add opacity: `bg-brand/10`.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-canvas: 0 0% 4%;
+  --surface-1: 0 0% 8%;
+  --surface-2: 0 0% 10%;
+  --surface-3: 0 0% 13%;
+  --surface-4: 0 0% 16%;
+
+  /* Text */
+  --fg-primary: 0 0% 98%;
+  --fg-secondary: 0 0% 72%;
+  --fg-muted: 0 0% 50%;
+
+  /* Brand */
+  --accent-brand: 351 78% 47%;
+  --accent-brand-fg: 0 0% 100%;
+  --accent-brand-press: 351 78% 38%;
+}

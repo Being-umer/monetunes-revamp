@@ -1,0 +1,12 @@
+html {
+  background-color: hsl(var(--bg-canvas));
+  color: hsl(var(--fg-primary));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: hsl(var(--accent-brand) / 0.35);
+  color: hsl(var(--fg-primary));
+}

@@ -1,0 +1,21 @@
+/* Fades content out at the left and right edges (logo marquee). */
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* Concentric "sound wave" rings radiating from the record at the bottom centre. */
+.bg-soundwaves {
+  background-image: repeating-radial-gradient(
+    circle at 50% 100%,
+    rgb(255 255 255 / 0.07) 0 1px,
+    transparent 1px 44px
+  );
+  -webkit-mask-image: radial-gradient(ellipse 70% 90% at 50% 100%, #000 20%, transparent 70%);
+  mask-image: radial-gradient(ellipse 70% 90% at 50% 100%, #000 20%, transparent 70%);
+}
+
+/* Film grain, so large dark areas don't look flat or show colour banding. */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

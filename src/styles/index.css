@@ -1,0 +1,9 @@
+/* Entry stylesheet. Vite inlines the @imports before Tailwind runs. */
+@import './tokens.css';
+@import './base.css';
+@import './animations.css';
+@import './utilities.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
