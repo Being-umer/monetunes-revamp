@@ -1,10 +1,11 @@
-import { ArrowRightIcon } from '@/components/icons'
+import { ArrowRightIcon, ShieldCheckIcon } from '@/components/icons'
 import { ButtonLink, Container, SectionHeading, SerifAccent } from '@/components/ui'
 import { LINKS } from '@/config/site'
 import { useReveal } from '@/hooks'
-import { DEAL_POINTS } from './deal.content'
+import { DEAL } from './deal.content'
 import { DealTile } from './DealTile'
 import { useDealTimeline } from './useDealTimeline'
+import { CommissionSplit, IncomeStack, OwnershipBar, PayoutMonths, TermTrack } from './visuals'
 
 export function DealSection() {
   const sectionRef = useDealTimeline<HTMLElement>()
@@ -14,9 +15,11 @@ export function DealSection() {
     <section
       ref={sectionRef}
       aria-labelledby="deal-heading"
-      className="relative bg-[#0b0708] py-28 md:py-40 lg:flex lg:h-[100svh] lg:items-center lg:py-0"
+      className="relative overflow-hidden bg-[#0b0708] py-28 md:py-40 lg:flex lg:h-[100svh] lg:items-center lg:pb-0 lg:pt-16"
     >
-      <Container className="grid items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_45%_55%_at_75%_55%,rgb(150_14_38/0.28),transparent_70%)]" />
+
+      <Container className="relative grid items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div ref={headingRef}>
           <SectionHeading
             id="deal-heading"
@@ -34,10 +37,24 @@ export function DealSection() {
           </ButtonLink>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          {DEAL_POINTS.map((point) => (
-            <DealTile key={point.label} point={point} />
-          ))}
+        {/* Bento grid: two wide tiles, three small ones, one full-width strip. */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-6">
+          <DealTile point={DEAL.upfront} isHighlighted className="sm:col-span-3" />
+          <DealTile point={DEAL.commission} isLarge className="sm:col-span-3">
+            <CommissionSplit />
+          </DealTile>
+          <DealTile point={DEAL.ownership} icon={<ShieldCheckIcon className="size-5" />} className="sm:col-span-2">
+            <OwnershipBar />
+          </DealTile>
+          <DealTile point={DEAL.income} className="sm:col-span-2">
+            <IncomeStack />
+          </DealTile>
+          <DealTile point={DEAL.payouts} className="sm:col-span-2">
+            <PayoutMonths />
+          </DealTile>
+          <DealTile point={DEAL.term} isRow className="sm:col-span-6">
+            <TermTrack />
+          </DealTile>
         </div>
       </Container>
     </section>
