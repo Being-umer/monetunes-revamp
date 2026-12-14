@@ -1,10 +1,10 @@
 import type { DealPoint } from './deal.content'
 
 /** One term of the deal: a big value, its label and a short note. */
-export function DealTile({ point, delay }: { point: DealPoint; delay: number }) {
+export function DealTile({ point }: { point: DealPoint }) {
   return (
     <div
-      data-reveal={delay}
+      data-deal-tile
       className="group rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition-colors duration-500 hover:border-brand/40 hover:bg-brand/[0.06]"
     >
       <p className="text-4xl font-extrabold tracking-[-0.04em] text-white">{point.value}</p>
