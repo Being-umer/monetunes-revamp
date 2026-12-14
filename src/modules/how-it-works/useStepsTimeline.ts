@@ -21,7 +21,7 @@ export function useStepsTimeline<T extends HTMLElement>() {
 
       mm.add(`(min-width: 1024px) and ${MOTION_OK}`, () => {
         const timeline = gsap.timeline({
-          scrollTrigger: { trigger: ref.current, start: 'top top', end: '+=180%', pin: true, scrub: SCRUB },
+          scrollTrigger: { trigger: ref.current, start: 'top top', end: '+=200%', pin: true, scrub: SCRUB },
         })
 
         timeline.from('[data-steps="line"]', { scaleX: 0, ease: 'none', duration: 3 }, 0)

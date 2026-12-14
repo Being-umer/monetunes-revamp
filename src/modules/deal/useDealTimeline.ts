@@ -15,7 +15,7 @@ export function useDealTimeline<T extends HTMLElement>() {
 
       mm.add(`(min-width: 1024px) and ${MOTION_OK}`, () => {
         const timeline = gsap.timeline({
-          scrollTrigger: { trigger: ref.current, start: 'top top', end: '+=220%', pin: true, scrub: SCRUB },
+          scrollTrigger: { trigger: ref.current, start: 'top top', end: '+=240%', pin: true, scrub: SCRUB },
         })
 
         tiles.forEach((tile, index) => {

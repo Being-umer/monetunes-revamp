@@ -32,7 +32,7 @@ export function useStoryTimeline<T extends HTMLElement>() {
             scrollTrigger: {
               trigger: ref.current,
               start: 'top top',
-              end: '+=260%',
+              end: '+=300%',
               pin: true,
               scrub: SCRUB,
               invalidateOnRefresh: true,
